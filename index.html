@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M. Sivaraj - Portfolio</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0ff;
+            --secondary: #08f;
+            --accent: #f0f;
+            --dark: #050721;
+            --darker: #030417;
+            --text: #e0e0ff;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--darker);
+            color: var(--text);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .cyber-border {
+            position: relative;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+        }
+        
+        .cyber-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border: 1px solid rgba(0, 255, 255, 0.3);
+            pointer-events: none;
+            animation: border-pulse 2s infinite;
+        }
+        
+        .cyber-border::after {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            border: 1px solid rgba(240, 0, 255, 0.2);
+            pointer-events: none;
+            animation: border-pulse 2s infinite 1s;
+        }
+        
+        @keyframes border-pulse {
+            0% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 0.2;
+            }
+            100% {
+                opacity: 0.6;
+            }
+        }
+        
+        .cyber-text {
+            color: var(--primary);
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+        }
+        
+        .section-heading::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            margin-top: 10px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+        
+        .reveal {
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .tech-line {
+            position: relative;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            width: 100%;
+            margin: 30px 0;
+            overflow: hidden;
+        }
+        
+        .tech-line::before {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, white, transparent);
+            animation: tech-line 3s infinite linear;
+        }
+        
+        @keyframes tech-line {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .skill-bar {
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            border-radius: 4px;
+            width: 0;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            box-shadow: 0 0 10px var(--primary);
+            transition: width 2s ease;
+        }
+        
+        .contact-input {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            color: var(--text);
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            outline: none;
+        }
+        
+        .btn-cyber {
+            background: linear-gradient(45deg, var(--dark), var(--darker));
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            border-radius: 4px;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+        
+        .btn-cyber::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+        
+        .btn-cyber:hover::before {
+            left: 100%;
+        }
+        
+        .btn-cyber:hover {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            margin: 0 10px;
+            border-radius: 50%;
+            background-color: var(--dark);
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--primary);
+        }
+        
+        .project-card {
+            background: rgba(3, 4, 23, 0.7);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 8px;
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+        
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .qr-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .qr-code-container {
+            background: rgba(5, 7, 33, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 8px;
+            width: 200px;
+            height: 260px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .qr-code-container::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: conic-gradient(transparent, var(--primary), transparent 30%);
+            animation: rotate 4s linear infinite;
+        }
+        
+        .qr-code-container::after {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            background: var(--darker);
+            border-radius: 5px;
+            z-index: 1;
+        }
+        
+        .qr-code-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .qr-placeholder {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, rgba(0, 255, 255, 0.1), rgba(240, 0, 255, 0.1));
+            border: 1px dashed var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .glitch {
+            position: relative;
+            color: var(--text);
+            font-weight: bold;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.8;
+        }
+        
+        .glitch::before {
+            animation: glitch-effect 3s infinite;
+            color: var(--primary);
+            clip: rect(44px, 450px, 56px, 0);
+            left: 1px;
+        }
+        
+        .glitch::after {
+            animation: glitch-effect 2s infinite;
+            color: var(--accent);
+            clip: rect(44px, 450px, 46px, 0);
+            left: -1px;
+        }
+        
+        @keyframes glitch-effect {
+            0% {
+                clip: rect(42px, 450px, 46px, 0);
+            }
+            5% {
+                clip: rect(12px, 450px, 76px, 0);
+            }
+            10% {
+                clip: rect(48px, 450px, 24px, 0);
+            }
+            15% {
+                clip: rect(58px, 450px, 14px, 0);
+            }
+            20% {
+                clip: rect(67px, 450px, 35px, 0);
+            }
+            25% {
+                clip: rect(12px, 450px, 63px, 0);
+            }
+            30% {
+                clip: rect(25px, 450px, 39px, 0);
+            }
+            35% {
+                clip: rect(52px, 450px, 73px, 0);
+            }
+            40% {
+                clip: rect(33px, 450px, 57px, 0);
+            }
+            45% {
+                clip: rect(25px, 450px, 17px, 0);
+            }
+            50% {
+                clip: rect(44px, 450px, 25px, 0);
+            }
+            55% {
+                clip: rect(23px, 450px, 44px, 0);
+            }
+            60% {
+                clip: rect(74px, 450px, 62px, 0);
+            }
+            65% {
+                clip: rect(43px, 450px, 77px, 0);
+            }
+            70% {
+                clip: rect(56px, 450px, 16px, 0);
+            }
+            75% {
+                clip: rect(38px, 450px, 28px, 0);
+            }
+            80% {
+                clip: rect(21px, 450px, 65px, 0);
+            }
+            85% {
+                clip: rect(69px, 450px, 43px, 0);
+            }
+            90% {
+                clip: rect(59px, 450px, 11px, 0);
+            }
+            95% {
+                clip: rect(18px, 450px, 36px, 0);
+            }
+            100% {
+                clip: rect(42px, 450px, 46px, 0);
+            }
+        }
+        
+        .experience-card {
+            position: relative;
+            background: rgba(5, 7, 33, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .experience-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .experience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 4px 0 0 4px;
+        }
+        
+        .nav-link {
+            position: relative;
+            color: var(--text);
+            text-decoration: none;
+            padding: 5px 10px;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .background-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 255, 0.05) 1px, transparent 1px);
+            z-index: -2;
+        }
+        
+        @media (max-width: 768px) {
+            .qr-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .qr-code-container {
+                width: 80%;
+                margin-bottom: 20px;
+            }
+            
+            .social-icons {
+                justify-content: center;
+            }
+        }
+        
+        .languages-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        
+        .language-item {
+            background: rgba(5, 7, 33, 0.6);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 15px;
+            min-width: 140px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .language-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+        }
+        
+        .language-level {
+            width: 100%;
+            height: 5px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+        
+        .terminal-window {
+            background-color: rgba(5, 7, 33, 0.8);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px;
+            font-family: monospace;
+            position: relative;
+            margin-top: 30px;
+        }
+        
+        .terminal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .terminal-controls {
+            display: flex;
+        }
+        
+        .control-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        .dot-red {
+            background-color: #ff5f56;
+        }
+        
+        .dot-yellow {
+            background-color: #ffbd2e;
+        }
+        
+        .dot-green {
+            background-color: #27c93f;
+        }
+        
+        .terminal-title {
+            color: var(--primary);
+        }
+        
+        .terminal-body {
+            padding: 10px 0;
+            min-height: 100px;
+        }
+        
+        .terminal-line {
+            display: flex;
+            margin-bottom: 8px;
+        }
+        
+        .terminal-prompt {
+            color: var(--accent);
+            margin-right: 10px;
+        }
+        
+        .typewriter {
+            overflow: hidden;
+            border-right: 2px solid var(--primary);
+            white-space: nowrap;
+            margin: 0;
+            padding: 0;
+            animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: var(--primary) }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-grid"></div>
+    <div id="particles-js"></div>
+    
+    <!-- Navigation -->
+    <header class="fixed w-full bg-opacity-80 backdrop-filter backdrop-blur-lg bg-gray-900 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <h1 class="text-2xl font-bold glitch" data-text="M.SIVARAJ">M.SIVARAJ</h1>
+                </div>
+                <nav class="flex flex-wrap justify-center">
+                    <a href="#home" class="nav-link">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#certificates" class="nav-link">Certificates</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-24">
+        <div class="container mx-auto px-4 py-20 md:py-32 text-center">
+            <div class="reveal">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 glitch" data-text="M.SIVARAJ">M.SIVARAJ</h1>
+                <div class="terminal-window max-w-2xl mx-auto">
+                    <div class="terminal-header">
+                        <div class="terminal-controls">
+                            <div class="control-dot dot-red"></div>
+                            <div class="control-dot dot-yellow"></div>
+                            <div class="control-dot dot-green"></div>
+                        </div>
+                        <div class="terminal-title">sivaraj@portfolio:~</div>
+                        <div></div>
+                    </div>
+                    <div class="terminal-body">
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <p class="typewriter">Strategic Analyst | AI & Data Science | Business Analytics</p>
+                        </div>
+                        <div class="terminal-line">
+                            <span class="terminal-prompt">$</span>
+                            <p class="typewriter" style="animation-delay: 4s;">STAY HUNGRY STAY FOOLISH -steeve jobs.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8">
+                    <a href="#contact" class="btn-cyber">Contact Me</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    <!-- About Section -->
+    <section id="about" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center cyber-text section-heading">About Me</h2>
+            <div class="flex flex-col md:flex-row gap-10">
+                <div class="md:w-1/3 reveal">
+                    <div class="cyber-border p-6 h-full">
+                        <h3 class="text-2xl font-bold mb-4 cyber-text">Contact Info</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start">
+                                <i class="fas fa-phone-alt mr-3 mt-1 cyber-text"></i>
+                                <span>9791611909</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-envelope mr-3 mt-1 cyber-text"></i>
+                                <span>m.sivaraj9791@gmail.com</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-map-marker-alt mr-3 mt-1 cyber-text"></i>
+                                <span>13, North Narasimmapuram B-plot, Karur-639001</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fab fa-linkedin mr-3 mt-1 cyber-text"></i>
+                                <a href="https://www.linkedin.com/in/sivarajmuthukumar/" target="_blank" class="hover:text-cyan-400 transition-colors">linkedin.com/in/sivarajmuthukumar</a>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fab fa-github mr-3 mt-1 cyber-text"></i>
+                                <a href="https://github.com/Sivarajmuthukumar12" target="_blank" class="hover:text-cyan-400 transition-colors">github.com/Sivarajmuthukumar12</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="md:w-2/3 reveal" style="animation-delay: 0.3s;">
+                    <div class="cyber-border p-6 h-full">
+                        <h3 class="text-2xl font-bold mb-4 cyber-text">Profile</h3>
+                        <p class="mb-4">
+                            I'm a results-driven Strategic Analyst with a strong background in business analysis. With an eye for detail and a knack for streamlining processes, I work well in teams, collaborating with others, and in creating solutions.
+                        </p>
+                        <p>
+                            I'm a sustainable solution making individual with a skill of wide range of strategies building for various challenges.
+                        </p>
+                        
+                        <h3 class="text-2xl font-bold mt-8 mb-4 cyber-text">Education</h3>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold">B-Tech Artificial Intelligence and Data Science</h4>
+                            <p class="text-cyan-400">V.S.B Engineering College, Karur - 639111</p>
+                            <p>Currently Pursuing</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold">Schooling</h4>
+                            <p class="text-cyan-400">Little Angels English Higher Secondary School [ICSE], Karur</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center cyber-text section-heading">Technical Skills</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="reveal">
+                    <div class="cyber-border p-6">
+                        <h3 class="text-2xl font-bold mb-6 cyber-text">Core Competencies</h3>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Quantum Technology</span>
+                                <span class="cyber-text">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Business Analytics</span>
+                                <span class="cyber-text">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>GIT and Git-hub</span>
+                                <span class="cyber-text">80%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="80%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Programming</span>
+                                <span class="cyber-text">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.3s;">
+                    <div class="cyber-border p-6">
+                        <h3 class="text-2xl font-bold mb-6 cyber-text">Additional Skills</h3>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Prompt Engineering</span>
+                                <span class="cyber-text">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Quality Leadership</span>
+                                <span class="cyber-text">85%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="85%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <div class="flex justify-between mb-1">
+                                <span>Sustainable decision making</span>
+                                <span class="cyber-text">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-3xl font-bold mt-16 mb-10 text-center cyber-text">Languages</h3>
+            <div class="languages-container reveal">
+                <div class="language-item">
+                    <h4 class="text-xl font-semibold mb-2">English</h4>
+                    <div class="language-level">
+                        <div class="level-fill" data-width="95%"></div>
+                    </div>
+                </div>
+                
+                <div class="language-item">
+                    <h4 class="text-xl font-semibold mb-2">Tamil</h4>
+                    <div class="language-level">
+                        <div class="level-fill" data-width="100%"></div>
+                    </div>
+                </div>
+                
+                <div class="language-item">
+                    <h4 class="text-xl font-semibold mb-2">Hindi</h4>
+                    <div class="language-level">
+                        <div class="level-fill" data-width="75%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center cyber-text section-heading">Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="reveal">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Stock Analysis and Trends Forecasting</h3>
+                        <p class="mb-4">An advanced stock analysis tool that helps in predicting market trends and providing insights for better investment decisions.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Technologies Used:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Streamlit</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Python</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Numpy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.2s;">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Water Foot Print Analyser and Calculator</h3>
+                        <p class="mb-4">A comprehensive tool that measures and analyzes water consumption patterns, helping individuals and organizations reduce their water footprint.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Technologies Used:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Python</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">HTML</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">CSS</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">JavaScript</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">MongoDB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.4s;">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Web Scrapper for Stock Analysis</h3>
+                        <p class="mb-4">An automated tool that scrapes the web for daily stock updates and provides key insights for informed investment decisions.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Technologies Used:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Python</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Selenium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.6s;">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Java Socket-Based Chat Application</h3>
+                        <p class="mb-4">A real-time chat application built using Java sockets, enabling seamless communication between multiple users.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Technologies Used:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Java</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Threads</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Java Net</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 0.8s;">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Fashion Advisor with Sustainability</h3>
+                        <p class="mb-4">An AI-powered fashion advisor that recommends sustainable clothing options based on user preferences and environmental impact.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Technologies Used:</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Python</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Web Scraping</span>
+                                <span class="px-2 py-1 text-xs rounded-full bg-opacity-20 bg-cyan-500 border border-cyan-400">Big Data Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reveal" style="animation-delay: 1s;">
+                    <div class="project-card h-full">
+                        <h3 class="text-xl font-bold mb-3 cyber-text">Medical Emergency Detection in Autonomous Vehicles</h3>
+                        <p class="mb-4">An ongoing research paper focused on developing systems to detect medical emergencies in autonomous and semi-autonomous vehicles.</p>
+                        <div class="mt-auto">
+                            <p class="text-sm text-cyan-400 mb-2">Research Paper</p>
+                            <p class="text-sm">Status: Ongoing Research</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    <!-- Experience & Participations Section -->
+    <section id="experience" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center cyber-text section-heading">Experience & Participations</h2>
+            
+            <div class="reveal">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">Certified on Business Analytics with Python</h3>
+                    <p class="text-cyan-400 mb-2">Department of Applied Mathematics and Computational Science</p>
+                    <p class="mb-2">Thiyagarajar College of Engineering - Madurai</p>
+                    <p class="text-sm">March 2024</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 0.2s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">Participated in - IOT using Python and Raspberry Pi Workshop</h3>
+                    <p class="text-cyan-400 mb-2">Top Engineers - India</p>
+                    <p class="mb-2">IIT Madras Research Park - Chennai</p>
+                    <p class="text-sm">July 2023</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 0.4s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">Smart India Hackathon 2024</h3>
+                    <p class="text-cyan-400 mb-2">Team Leader</p>
+                    <p class="mb-2">Topic: Water footprint Calculator</p>
+                    <p class="mb-2">Team Name: Team QUANTUM</p>
+                    <p class="text-sm">Nominated from the college</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 0.6s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">MSME Idea Hackathon 4.0 - 2024</h3>
+                    <p class="mb-2">Our team has been shortlisted in the internal hackathon conducted at Sengunthar Engineering College - Tiruchengode</p>
+                    <p class="text-sm">Nominated for second round of shortlisting process</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 0.8s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">National Level Technical Symposium - ACUMEN'25</h3>
+                    <p class="text-cyan-400 mb-2">Team Leader</p>
+                    <p class="mb-2">Topic: Sustainable fashion with AI</p>
+                    <p class="mb-2">Team Name: Morning Stars</p>
+                    <p class="text-green-400">Won 1st Prize in competition</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 1s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">2 Days Hands-on Workshop on LabVIEW and Arduino</h3>
+                    <p class="text-cyan-400 mb-2">P.S.G College of Technology - Coimbatore</p>
+                </div>
+            </div>
+            
+            <div class="reveal" style="animation-delay: 1.2s;">
+                <div class="experience-card">
+                    <h3 class="text-xl font-bold mb-2 cyber-text">Badges from NASSCOM - Quantum Computing</h3>
+                    <p class="mb-2">Completed 7 hours journey in Quantum Computing upskilling</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    <!-- QR Code Section for Certificates -->
+    <section id="certificates" class="py-20 relative">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-12 text-center cyber-text section-heading">Certificates & QR Codes</h2>
+            
+            <p class="text-center mb-10 max-w-2xl mx-auto reveal">Scan these QR codes to view my certificates, projects, and additional documentation. Each QR code will direct you to detailed information about my qualifications and accomplishments.</p>
+            
+            <div class="qr-section reveal">
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add Business Analytics Certificate QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">Business Analytics Certification</h4>
+                    </div>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add Python/IoT Workshop QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">IoT Workshop Certificate</h4>
+                    </div>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add NASSCOM Badges QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">NASSCOM Quantum Computing</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 class="text-3xl font-bold mt-16 mb-10 text-center cyber-text reveal">Project QR Codes</h3>
+            
+            <div class="qr-section reveal">
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add Stock Analysis Project QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">Stock Analysis Project</h4>
+                    </div>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add Water Footprint Project QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">Water Footprint Calculator</h4>
+                    </div>
+                </div>
+                
+                <div class="qr-code-container">
+                    <div class="qr-code-content">
+                        <div class="qr-placeholder">
+                            <p class="text-center text-xs">Add Fashion Advisor Project QR</p>
+                        </div>
+                        <h4 class="text-lg font-semibold text-center mt-2">Sustainable Fashion Advisor</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <div class="tech-line"></div>
+    
+    
+    
+    <!-- Footer -->
+    <footer class="py-10 bg-opacity-80 backdrop-filter backdrop-blur-lg bg-gray-900">
+        <div class="container mx-auto px-4 text-center">
+            <div class="mb-6 flex justify-center social-icons">
+                <a href="https://wa.me/9791611909" target="_blank" class="social-icon">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="#" target="_blank" class="social-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/in/sivarajmuthukumar/" target="_blank" class="social-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="https://github.com/Sivarajmuthukumar12" target="_blank" class="social-icon">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+            <p>&copy; 2024 M. Sivaraj | Strategic Analyst & AI Enthusiast</p>
+        </div>
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Initialize particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            particlesJS('particles-js', {
+                "particles": {
+                    "number": {
+                        "value": 80,
+                        "density": {
+                            "enable": true,
+                            "value_area": 800
+                        }
+                    },
+                    "color": {
+                        "value": "#00ffff"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        },
+                        "polygon": {
+                            "nb_sides": 5
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.5,
+                        "random": false,
+                        "anim": {
+                            "enable": false,
+                            "speed": 1,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 3,
+                        "random": true,
+                        "anim": {
+                            "enable": false,
+                            "speed": 40,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 150,
+                        "color": "#00ffff",
+                        "opacity": 0.4,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 2,
+                        "direction": "none",
+                        "random": false,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": false,
+                            "rotateX": 600,
+                            "rotateY": 1200
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "canvas",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 140,
+                            "line_linked": {
+                                "opacity": 1
+                            }
+                        },
+                        "bubble": {
+                            "distance": 400,
+                            "size": 40,
+                            "duration": 2,
+                            "opacity": 8,
+                            "speed": 3
+                        },
+                        "repulse": {
+                            "distance": 200,
+                            "duration": 0.4
+                        },
+                        "push": {
+                            "particles_nb": 4
+                        },
+                        "remove": {
+                            "particles_nb": 2
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+        });
+        
+        // Reveal animation on scroll
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        
+        // Animate skill bars
+        function animateSkillBars() {
+            var skillBars = document.querySelectorAll('.skill-progress');
+            
+            for (var i = 0; i < skillBars.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = skillBars[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    var width = skillBars[i].getAttribute('data-width');
+                    skillBars[i].style.width = width;
+                }
+            }
+        }
+        
+        // Animate language levels
+        function animateLanguageLevels() {
+            var levelFills = document.querySelectorAll('.level-fill');
+            
+            for (var i = 0; i < levelFills.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = levelFills[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    var width = levelFills[i].getAttribute('data-width');
+                    levelFills[i].style.width = width;
+                }
+            }
+        }
+        
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('scroll', animateSkillBars);
+        window.addEventListener('scroll', animateLanguageLevels);
+        
+        // Initial calls to show elements that are already in view
+        reveal();
+        animateSkillBars();
+        animateLanguageLevels();
+        
+        // Create particles effect
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            document.body.appendChild(particle);
+            
+            // Set the initial position
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            
+            // Randomize the direction
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 3 + 1;
+            const dx = Math.cos(angle) * speed;
+            const dy = Math.sin(angle) * speed;
+            
+            // Randomize the size
+            const size = Math.random() * 4 + 1;
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+            
+            // Start animation
+            particle.style.opacity = 1;
+            
+            let counter = 0;
+            const maxCount = 100;
+            
+            const animate = () => {
+                if (counter >= maxCount) {
+                    particle.remove();
+                    return;
+                }
+                
+                const newX = parseFloat(particle.style.left) + dx;
+                const newY = parseFloat(particle.style.top) + dy;
+                
+                particle.style.left = newX + 'px';
+                particle.style.top = newY + 'px';
+                particle.style.opacity = 1 - (counter / maxCount);
+                
+                counter++;
+                requestAnimationFrame(animate);
+            };
+            
+            requestAnimationFrame(animate);
+        }
+        
+        // Create particles on mouse move
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() < 0.1) {
+                createParticle(e.clientX, e.clientY);
+            }
+        });
+        
+        // Trigger particles on elements with cyber-text class
+        document.querySelectorAll('.cyber-text').forEach(element => {
+            element.addEventListener('mouseover', () => {
+                const rect = element.getBoundingClientRect();
+                const centerX = rect.left + rect.width / 2;
+                const centerY = rect.top + rect.height / 2;
+                
+                for (let i = 0; i < 10; i++) {
+                    const offsetX = (Math.random() - 0.5) * rect.width;
+                    const offsetY = (Math.random() - 0.5) * rect.height;
+                    createParticle(centerX + offsetX, centerY + offsetY);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
